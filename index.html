@@ -2,92 +2,282 @@
 <html lang="ko">
 <head>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>글들</title>
 	<style>
-	.hidden { display: none; }
+		.hidden { display: none; }
 
-	* { box-sizing: border-box; }
+		* { box-sizing: border-box; }
 
-	body {
-		max-width: 680px;
-		margin: 48px auto;
-		padding: 0 20px;
-		font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-		font-size: 16px;
-		line-height: 1.8;
-		color: #1c1c1c;
-		background: #fafafa;
-	}
+		body {
+			max-width: 680px;
+			margin: 48px auto;
+			padding: 0 20px;
+			font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+			font-size: 16px;
+			line-height: 1.8;
+			color: #1c1c1c;
+			background: #fafafa;
+		}
 
-	header h1 {
-		margin: 0 0 4px;
-		font-size: 1.5rem;
-		font-weight: 600;
-		letter-spacing: -0.02em;
-	}
+		header {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-end;
+		}
 
-	header p {
-		margin: 0;
-		color: #666;
-		font-size: 0.9rem;
-	}
+		header h1 {
+			margin: 0 0 4px;
+			font-size: 1.5rem;
+			font-weight: 600;
+			letter-spacing: -0.02em;
+		}
 
-	#category-nav {
-		margin: 18px 0;
-		font-size: 0.95rem;
-		color: #999;
-	}
+		header p {
+			margin: 0;
+			color: #666;
+			font-size: 0.9rem;
+		}
 
-	#category-nav a {
-		color: inherit;
-		text-decoration: none;
-		padding: 2px 4px;
-	}
+		#category-nav {
+			margin: 18px 0;
+			font-size: 0.95rem;
+			color: #999;
+		}
 
-	#category-nav a:hover {
-		color: #000;
-		text-decoration: underline;
-		text-underline-offset: 4px;
-	}
+		#category-nav a {
+			color: inherit;
+			text-decoration: none;
+			padding: 2px 4px;
+		}
 
-	hr {
-		border: 0;
-		border-top: 1px solid #e5e5e5;
-		margin: 24px 0;
-	}
+		#category-nav a:hover,
+		#category-nav a.active {
+			color: #000;
+			text-decoration: underline;
+			text-underline-offset: 4px;
+		}
 
-	main article + article {
-		margin-top: 44px;
-		padding-top: 32px;
-		border-top: 1px solid #ececec;
-	}
+		hr {
+			border: 0;
+			border-top: 1px solid #e5e5e5;
+			margin: 24px 0;
+		}
 
-	article h2 {
-		margin: 0 0 6px;
-		font-size: 1.2rem;
-		font-weight: 600;
-	}
+		main article + article {
+			margin-top: 44px;
+			padding-top: 32px;
+			border-top: 1px solid #ececec;
+		}
 
-	article small {
-		color: #888;
-		font-size: 0.82rem;
-	}
+		article h2 {
+			margin: 0 0 6px;
+			font-size: 1.2rem;
+			font-weight: 600;
+		}
 
-	article p {
-		margin: 14px 0;
-	}
+		article small {
+			color: #888;
+			font-size: 0.82rem;
+		}
 
-	footer {
-		color: #888;
-		font-size: 0.85rem;
-	}
-</style>
+		article p {
+			margin: 14px 0;
+		}
+
+		.post-image {
+			display: block;
+			max-width: 100%;
+			height: auto;
+			margin: 16px 0;
+			border-radius: 4px;
+			border: 1px solid #ececec;
+		}
+
+		/* 버튼 및 폼 공통 스타일 (미니멀 톤 유지) */
+		.btn-text {
+			background: none;
+			border: 1px solid #d4d4d4;
+			color: #555;
+			padding: 4px 10px;
+			font-size: 0.82rem;
+			cursor: pointer;
+			font-family: inherit;
+			border-radius: 2px;
+		}
+
+		.btn-text:hover {
+			border-color: #1c1c1c;
+			color: #1c1c1c;
+		}
+
+		.btn-primary {
+			background: #1c1c1c;
+			color: #fff;
+			border: 1px solid #1c1c1c;
+			padding: 6px 14px;
+			font-size: 0.85rem;
+			cursor: pointer;
+			font-family: inherit;
+			border-radius: 2px;
+		}
+
+		.btn-primary:hover {
+			background: #333;
+		}
+
+		/* 글쓰기 폼 */
+		#write-section {
+			margin: 20px 0 32px;
+			padding: 20px;
+			background: #fff;
+			border: 1px solid #e5e5e5;
+		}
+
+		#write-form input[type="text"],
+		#write-form select,
+		#write-form textarea {
+			width: 100%;
+			padding: 8px 10px;
+			margin-bottom: 10px;
+			border: 1px solid #ddd;
+			background: #fafafa;
+			font-family: inherit;
+			font-size: 0.92rem;
+			color: #1c1c1c;
+			border-radius: 2px;
+		}
+
+		#write-form textarea {
+			min-height: 120px;
+			resize: vertical;
+			line-height: 1.6;
+		}
+
+		.file-row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+			margin-bottom: 12px;
+			font-size: 0.85rem;
+			color: #666;
+		}
+
+		/* 댓글 영역 */
+		.comment-toggle {
+			margin-top: 18px;
+			background: none;
+			border: none;
+			padding: 0;
+			color: #888;
+			font-size: 0.85rem;
+			cursor: pointer;
+			font-family: inherit;
+		}
+
+		.comment-toggle:hover {
+			color: #1c1c1c;
+			text-decoration: underline;
+			text-underline-offset: 3px;
+		}
+
+		.comments-box {
+			margin-top: 14px;
+			padding: 16px;
+			background: #fff;
+			border: 1px solid #ececec;
+			font-size: 0.9rem;
+		}
+
+		.comment-item {
+			padding: 10px 0;
+			border-bottom: 1px solid #f0f0f0;
+		}
+
+		.comment-item:last-of-type {
+			border-bottom: none;
+		}
+
+		.comment-meta {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			color: #777;
+			font-size: 0.8rem;
+			margin-bottom: 4px;
+		}
+
+		.comment-author {
+			font-weight: 600;
+			color: #333;
+		}
+
+		.comment-delete {
+			background: none;
+			border: none;
+			color: #aaa;
+			font-size: 0.78rem;
+			cursor: pointer;
+			padding: 0;
+		}
+
+		.comment-delete:hover {
+			color: #1c1c1c;
+		}
+
+		.comment-body {
+			margin: 0;
+			white-space: pre-wrap;
+			line-height: 1.6;
+		}
+
+		.comment-form {
+			margin-top: 14px;
+			padding-top: 12px;
+			border-top: 1px solid #ececec;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		.comment-form input,
+		.comment-form textarea {
+			width: 100%;
+			padding: 7px 9px;
+			border: 1px solid #ddd;
+			background: #fafafa;
+			font-family: inherit;
+			font-size: 0.85rem;
+			color: #1c1c1c;
+		}
+
+		.comment-form textarea {
+			min-height: 60px;
+			resize: vertical;
+		}
+
+		.post-actions {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-top: 16px;
+		}
+
+		footer {
+			color: #888;
+			font-size: 0.85rem;
+		}
+	</style>
 </head>
 <body>
 
 	<header>
-		<h1>김건우</h1>
-		<p>글</p>
+		<div>
+			<h1>김건우</h1>
+			<p>글</p>
+		</div>
+		<button type="button" id="toggle-write-btn" class="btn-text">글쓰기</button>
 	</header>
 
 	<nav id="category-nav">
@@ -95,64 +285,31 @@
 		<a href="#" data-filter="글">글</a> |
 		<a href="#" data-filter="추신">추신</a> |
 		<a href="https://www.instagram.com/kigw111/" target="_blank" rel="noopener noreferrer">연락</a>
-		
 	</nav>
 
 	<hr>
 
-	<main class="hidden">
-		<article data-category="글">
-			<h2>프로파간다의 마술성</h2>
-			<p><small>2026-12-26</small></p>
-			<p>
-				프로파간다는 마술과 그 본질이 같습니다.<br>
-				전제를 도구로 하는 사건 현상이죠.<br>
-				유희성 가역성 현상결말성 변수제한성 비귀책성.<br>
-				목적성 비가역성 현상유지성 다변수성 귀책성.
-			</p>
-			<p>
-				평상시에도 내가 의도된 판단을 하는 것인가? 에 생각하는 것이 좋습니다.<br>
-				물론 작정하고 속이면 답이 없지만요<br>
-				크게 미확정 전제의 활용과 misdirection이 사용됩니다<br>
-				가령 갈라치기(divide and rule)의 작동 방식은 갈라치기의 연소물이 되는 미확정전제를 통해 관측자집단의 연대와 시야를 감소시켜<br>
-				관측자집단에 속한 개인이 미확정전제(저들이 꿀통을 가지고 있을 것이다)를 검증의 비용을 높이는 것으로 작동합니다<br>
-				misdirection을 통해 현상자의 꿀통지속가능성을 향상시키는 결과를 만들어 냅니다.<br>
-				마술에 경우엔 관객간의 동일한 경험을 통한 연대를 통한 시야확장으로 트릭을 유추할 수 있다는 점에서<br>
-				관찰자의 현상인지기능이 비교적 정상적으로 작동하기 쉽습니다<br>
-				프로파간다는 언어에서 미확정 전제를 통해 논리구조를 형성합니다.<br>
-				미확정 전제를 통한 프로파간다는 비용대비 인지하기 어려우며 신뢰와 직결된 경우에도 작동합니다.<br>
-				음모론은 없습니다<br>
-				밝혀지지 않은 음모만 있을 뿐..
-			</p>
-		</article>
-		
-		<article data-category="글">
-			<h2>의식과 세계</h2>
-			<p><small>2026-12-27</small></p>
-			<p>
-				의식과 뇌와 신체와 세계<br>
-				의식은 뇌에 의존하며<br>
-				뇌는 신체에 의존하고<br>
-				신체는 세계에 의존하며<br>
-				세계는 의식에 의존한다<br>
-			</p>
-			<p>
-				우리가 사고함에서 세계는 우리 의식 속에 맺힌 상입니다<br>
-				상으로 맺힌 상은 의식마다 다르고<br>
-				세계는 인식으로 이루어지고<br>
-				인지로 재탄생됩니다.<br>
-			</p>
-			<p>
-				모두모두 머릿속 이야기<br>
-			</p>
-		</article>
-		
-		<article data-category="추신">
-			<h2>추신</h2>
-			<p><small>2026-12-26</small></p>
-			<p>득과 실..</p>
-		</article>
-	</main>
+	<!-- 글쓰기 영역 -->
+	<section id="write-section" class="hidden">
+		<form id="write-form">
+			<select id="post-category">
+				<option value="글">글</option>
+				<option value="추신">추신</option>
+			</select>
+			<input type="text" id="post-title" placeholder="제목" required>
+			<textarea id="post-content" placeholder="내용을 입력하세요..." required></textarea>
+			<div class="file-row">
+				<input type="file" id="post-image" accept="image/*">
+				<span id="image-status">사진 첨부 (선택)</span>
+			</div>
+			<div style="display: flex; gap: 8px; justify-content: flex-end;">
+				<button type="button" id="cancel-write-btn" class="btn-text">취소</button>
+				<button type="submit" class="btn-primary">등록</button>
+			</div>
+		</form>
+	</section>
+
+	<main class="hidden" id="posts-container"></main>
 
 	<hr>
 
@@ -161,30 +318,151 @@
 	</footer>
 
 	<script>
+		// 기본 제공 글 3편
+		const DEFAULT_POSTS = [
+			{
+				id: 'default-1',
+				category: '글',
+				title: '프로파간다의 마술성',
+				date: '2026-12-26',
+				content:
+`프로파간다는 마술과 그 본질이 같습니다.
+전제를 도구로 하는 사건 현상이죠.
+유희성 가역성 현상결말성 변수제한성 비귀책성.
+목적성 비가역성 현상유지성 다변수성 귀책성.
+
+평상시에도 내가 의도된 판단을 하는 것인가? 에 생각하는 것이 좋습니다.
+물론 작정하고 속이면 답이 없지만요
+크게 미확정 전제의 활용과 misdirection이 사용됩니다
+가령 갈라치기(divide and rule)의 작동 방식은 갈라치기의 연소물이 되는 미확정전제를 통해 관측자집단의 연대와 시야를 감소시켜
+관측자집단에 속한 개인이 미확정전제(저들이 꿀통을 가지고 있을 것이다)를 검증의 비용을 높이는 것으로 작동합니다
+misdirection을 통해 현상자의 꿀통지속가능성을 향상시키는 결과를 만들어 냅니다.
+마술에 경우엔 관객간의 동일한 경험을 통한 연대를 통한 시야확장으로 트릭을 유추할 수 있다는 점에서
+관찰자의 현상인지기능이 비교적 정상적으로 작동하기 쉽습니다
+프로파간다는 언어에서 미확정 전제를 통해 논리구조를 형성합니다.
+미확정 전제를 통한 프로파간다는 비용대비 인지하기 어려우며 신뢰와 직결된 경우에도 작동합니다.
+음모론은 없습니다
+밝혀지지 않은 음모만 있을 뿐..`,
+				image: null,
+				isDefault: true
+			},
+			{
+				id: 'default-2',
+				category: '글',
+				title: '의식과 세계',
+				date: '2026-12-27',
+				content:
+`의식과 뇌와 신체와 세계
+의식은 뇌에 의존하며
+뇌는 신체에 의존하고
+신체는 세계에 의존하며
+세계는 의식에 의존한다
+
+우리가 사고함에서 세계는 우리 의식 속에 맺힌 상입니다
+상으로 맺힌 상은 의식마다 다르고
+세계는 인식으로 이루어지고
+인지로 재탄생됩니다.
+
+모두모두 머릿속 이야기`,
+				image: null,
+				isDefault: true
+			},
+			{
+				id: 'default-3',
+				category: '추신',
+				title: '추신',
+				date: '2026-12-26',
+				content: `득과 실..`,
+				image: null,
+				isDefault: true
+			}
+		];
+
+		const POSTS_KEY = 'kigw_archive_posts_v1';
+		const COMMENTS_KEY = 'kigw_archive_comments_v1';
+
+		let currentFilter = 'none';
+		let pendingImageData = null;
+
 		const links = document.querySelectorAll('#category-nav a[data-filter]');
-		const main = document.querySelector('main');
-		const posts = document.querySelectorAll('main article');
+		const main = document.getElementById('posts-container');
+		const writeSection = document.getElementById('write-section');
+		const toggleWriteBtn = document.getElementById('toggle-write-btn');
+		const cancelWriteBtn = document.getElementById('cancel-write-btn');
+		const writeForm = document.getElementById('write-form');
+		const imageInput = document.getElementById('post-image');
+		const imageStatus = document.getElementById('image-status');
 
-		links.forEach((link) => {
-			link.addEventListener('click', (e) => {
-				e.preventDefault();
-				const selected = link.dataset.filter;
+		function loadCustomPosts() {
+			try {
+				return JSON.parse(localStorage.getItem(POSTS_KEY)) || [];
+			} catch {
+				return [];
+			}
+		}
 
-				if (selected === 'none') {
-					main.classList.add('hidden');
-					return;
-				}
+		function saveCustomPosts(posts) {
+			localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
+		}
 
-				main.classList.remove('hidden');
+		function loadComments() {
+			try {
+				return JSON.parse(localStorage.getItem(COMMENTS_KEY)) || {};
+			} catch {
+				return {};
+			}
+		}
 
-				posts.forEach((post) => {
-					const category = post.dataset.category;
-					const shouldShow = selected === 'all' || category === selected;
-					post.classList.toggle('hidden', !shouldShow);
-				});
-			});
-		});
-	</script>
+		function saveComments(comments) {
+			localStorage.setItem(COMMENTS_KEY, JSON.stringify(comments));
+		}
 
-</body>
-</html>
+		function getAllPosts() {
+			return [...loadCustomPosts(), ...DEFAULT_POSTS];
+		}
+
+		function formatDate(dateObj = new Date()) {
+			const y = dateObj.getFullYear();
+			const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+			const d = String(dateObj.getDate()).padStart(2, '0');
+			return `${y}-${m}-${d}`;
+		}
+
+		function escapeHtml(str) {
+			return str
+				.replace(/&/g, '&amp;')
+				.replace(/</g, '&lt;')
+				.replace(/>/g, '&gt;')
+				.replace(/"/g, '&quot;')
+				.replace(/'/g, '&#039;');
+		}
+
+		function renderContentParagraphs(text) {
+			return text
+				.split(/\n{2,}/)
+				.map(block => `<p>${escapeHtml(block).replace(/\n/g, '<br>')}</p>`)
+				.join('');
+		}
+
+		// 사진 자동 리사이징 (용량 절약)
+		imageInput.addEventListener('change', (e) => {
+			const file = e.target.files[0];
+			if (!file) {
+				pendingImageData = null;
+				imageStatus.textContent = '사진 첨부 (선택)';
+				return;
+			}
+			const reader = new FileReader();
+			reader.onload = (ev) => {
+				const img = new Image();
+				img.onload = () => {
+					const maxWidth = 800;
+					let width = img.width;
+					let height = img.height;
+					if (width > maxWidth) {
+						height = Math.round((height * maxWidth) / width);
+						width = maxWidth;
+					}
+					const canvas = document.createElement('canvas');
+					canvas.width = width;
+					canvas.height =
